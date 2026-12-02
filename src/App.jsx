@@ -22,10 +22,15 @@ import {
 import {
   getTouchdownProbabilities
 } from './data/touchdownProbabilities'
-import { getMatchupPrediction } from './data/matchupPredictions'
+import { getConditionsMatchupPrediction } from './data/gameConditions'
 import DefensiveBreakdown from './pages/DefensiveBreakdown'
 import PlayerGameLogs from './pages/PlayerGameLogs'
 import FantasyMatchupOutlook from './components/FantasyMatchupOutlook'
+import QuarterbackSelections from './components/QuarterbackSelections'
+import OffensiveInjurySelections from './components/OffensiveInjurySelections'
+import OffensiveLineSelections from './components/OffensiveLineSelections'
+import DefensiveInjurySelections from './components/DefensiveInjurySelections'
+import WeatherSelections, { DEFAULT_GAME_WEATHER } from './components/WeatherSelections'
 import './pages/DefensiveBreakdown.css'
 import './pages/PlayerGameLogs.css'
 import './components/FantasyMatchupOutlook.css'
@@ -188,13 +193,7 @@ function YardageMatchup({ offense, defense, category }) {
         marginBottom: '9px'
       }}
     >
-      <div
-        style={{
-          fontSize: '11px',
-          color: '#aebac9',
-          marginBottom: '10px'
-        }}
-      >
+      <div style={{ fontSize: '11px', color: '#aebac9', marginBottom: '10px' }}>
         {teams[offense].short} OFF vs. {teams[defense].short} DEF
       </div>
 
@@ -207,22 +206,11 @@ function YardageMatchup({ offense, defense, category }) {
           gap: '8px'
         }}
       >
-        <strong
-          style={{
-            fontSize: '20px',
-            color: resultColor
-          }}
-        >
+        <strong style={{ fontSize: '20px', color: resultColor }}>
           {formatSigned(advantage)}%
         </strong>
 
-        <span
-          style={{
-            fontSize: '11px',
-            fontWeight: '700',
-            color: resultColor
-          }}
-        >
+        <span style={{ fontSize: '11px', fontWeight: '700', color: resultColor }}>
           ({label})
         </span>
       </div>
@@ -289,23 +277,11 @@ function TouchdownMatchup({ offense, defense, touchdownType }) {
         marginBottom: '10px'
       }}
     >
-      <div
-        style={{
-          fontSize: '11px',
-          color: '#aebac9',
-          marginBottom: '13px'
-        }}
-      >
+      <div style={{ fontSize: '11px', color: '#aebac9', marginBottom: '13px' }}>
         {teams[offense].short} OFF vs. {teams[defense].short} DEF
       </div>
 
-      <div
-        style={{
-          fontSize: '11px',
-          color: '#96a3b4',
-          marginBottom: '5px'
-        }}
-      >
+      <div style={{ fontSize: '11px', color: '#96a3b4', marginBottom: '5px' }}>
         Experimental expected TDs
       </div>
 
@@ -401,37 +377,55 @@ function PredictionCard({
   awayTeam,
   homeTeam,
   neutralSite,
-  onNeutralSiteChange
+  onNeutralSiteChange,
+  awayQuarterbackOverride,
+  homeQuarterbackOverride,
+  awayInjurySelections,
+  homeInjurySelections,
+  awayOffensiveLineSelections,
+  homeOffensiveLineSelections,
+  awayDefensiveSelections,
+  homeDefensiveSelections,
+  gameWeather
 }) {
-  const prediction = getMatchupPrediction(
+  // Use the full v1.3 prediction with all game conditions included.
+  // Other model calculations remain available behind the scenes.
+  const prediction = getConditionsMatchupPrediction(
     awayTeam,
     homeTeam,
-    neutralSite
+    neutralSite,
+    {
+      awayQuarterbackId: awayQuarterbackOverride,
+      homeQuarterbackId: homeQuarterbackOverride,
+      awayInjuries: awayInjurySelections,
+      homeInjuries: homeInjurySelections,
+      awayOffensiveLine: awayOffensiveLineSelections,
+      homeOffensiveLine: homeOffensiveLineSelections,
+      awayDefensiveInjuries: awayDefensiveSelections,
+      homeDefensiveInjuries: homeDefensiveSelections,
+      gameWeather
+    }
   )
 
-  const winner = prediction?.projectedWinner
-  const winnerInfo = winner ? teams[winner] : null
+  const model = prediction?.experimentalV13Personnel ?? null
+  const expected = model?.internalExpectedPoints
+  const awayPoints = expected?.away
+  const homePoints = expected?.home
 
-  const isStrongEdge =
-    prediction?.modelEdge === 'Strong Model Edge'
+  const tied = Number.isFinite(awayPoints) &&
+    Number.isFinite(homePoints) &&
+    Math.abs(homePoints - awayPoints) < 0.000001
 
-  const isModerateEdge =
-    prediction?.modelEdge === 'Moderate Model Edge'
-
-  const edgeColor = isStrongEdge
-    ? '#a8e276'
-    : isModerateEdge
-      ? '#e6cb55'
-      : '#aebac9'
+  const winner = tied ? null : teams[model?.projectedWinner]
 
   return (
-    <div
+    <section
       style={{
         marginBottom: '24px',
-        padding: '16px',
+        padding: '18px',
         background: '#141b24',
-        border: '1px solid #3b4b5d',
-        borderRadius: '10px'
+        border: '1px solid #436482',
+        borderRadius: '12px'
       }}
     >
       <div
@@ -441,19 +435,30 @@ function PredictionCard({
           justifyContent: 'space-between',
           flexWrap: 'wrap',
           gap: '12px',
-          paddingBottom: '13px',
+          paddingBottom: '14px',
           borderBottom: '1px solid #303c4a'
         }}
       >
-        <div
-          style={{
-            color: '#e4eaf2',
-            fontSize: '12px',
-            fontWeight: '800',
-            letterSpacing: '0.3px'
-          }}
-        >
-          🏈 Game Prediction
+        <div>
+          <div
+            style={{
+              color: '#e4eaf2',
+              fontSize: '14px',
+              fontWeight: '800'
+            }}
+          >
+            🏈 Game Prediction
+          </div>
+
+          <div
+            style={{
+              color: '#89c9ff',
+              fontSize: '10px',
+              marginTop: '4px'
+            }}
+          >
+            v1.3 · Experimental
+          </div>
         </div>
 
         <label
@@ -474,31 +479,32 @@ function PredictionCard({
               onNeutralSiteChange(event.target.checked)
             }
             style={{
-              cursor: 'pointer',
-              accentColor: '#89c9ff'
+              accentColor: '#89c9ff',
+              cursor: 'pointer'
             }}
           />
           Neutral Site
         </label>
       </div>
 
-      {prediction ? (
+      {model &&
+      Number.isFinite(awayPoints) &&
+      Number.isFinite(homePoints) ? (
         <>
           <div
             style={{
-              marginTop: '16px',
-              paddingBottom: '15px',
-              borderBottom: '1px solid #303c4a'
+              textAlign: 'center',
+              padding: '21px 0 18px'
             }}
           >
             <div
               style={{
-                color: '#96a3b4',
                 fontSize: '10px',
                 fontWeight: '700',
+                letterSpacing: '1.1px',
                 textTransform: 'uppercase',
-                letterSpacing: '0.5px',
-                marginBottom: '8px'
+                color: '#96a3b4',
+                marginBottom: '7px'
               }}
             >
               Projected Winner
@@ -506,114 +512,123 @@ function PredictionCard({
 
             <div
               style={{
-                color: winnerInfo?.color ?? '#e4eaf2',
-                fontSize: '20px',
+                color: winner?.color ?? '#e4eaf2',
+                fontSize: '23px',
                 fontWeight: '800',
                 lineHeight: '1.3'
               }}
             >
-              {winnerInfo?.name ?? 'Too Close to Call'}
+              {winner?.name ?? 'Projected Tie'}
+            </div>
+
+            <div
+              style={{
+                color: '#aebac9',
+                fontSize: '11px',
+                marginTop: '6px'
+              }}
+            >
+              {tied ? 'Even matchup' : model.modelEdge}
             </div>
           </div>
 
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-              gap: '10px',
-              marginTop: '14px'
+              gridTemplateColumns: 'minmax(0, 1fr) auto minmax(0, 1fr)',
+              alignItems: 'center',
+              gap: '12px',
+              padding: '17px 0',
+              borderTop: '1px solid #303c4a',
+              borderBottom: '1px solid #303c4a'
             }}
           >
-            <div
-              style={{
-                padding: '12px 10px',
-                borderRadius: '8px',
-                background: '#253140',
-                border: '1px solid #384657',
-                minWidth: 0
-              }}
-            >
+            <div style={{ textAlign: 'center', minWidth: 0 }}>
               <div
                 style={{
-                  color: '#aebac9',
-                  fontSize: '10px',
-                  marginBottom: '9px'
+                  fontSize: '11px',
+                  color: '#aebac9'
                 }}
               >
-                Model Edge
+                {teams[awayTeam].short} · Away
               </div>
 
               <div
                 style={{
-                  color: edgeColor,
-                  fontSize: '14px',
+                  color: teams[awayTeam].color,
+                  fontSize: '35px',
                   fontWeight: '800',
-                  lineHeight: '1.4'
+                  marginTop: '5px'
                 }}
               >
-                {prediction.modelEdge.replace(' Model Edge', '')}
+                {awayPoints.toFixed(1)}
               </div>
             </div>
 
             <div
               style={{
-                padding: '12px 10px',
-                borderRadius: '8px',
-                background: '#253140',
-                border: '1px solid #384657',
-                minWidth: 0
+                color: '#77889d',
+                fontSize: '13px',
+                fontWeight: '700'
               }}
             >
+              –
+            </div>
+
+            <div style={{ textAlign: 'center', minWidth: 0 }}>
               <div
                 style={{
-                  color: '#aebac9',
-                  fontSize: '10px',
-                  marginBottom: '7px'
+                  fontSize: '11px',
+                  color: '#aebac9'
                 }}
               >
-                Projected Game Total
+                {teams[homeTeam].short} · Home
               </div>
 
               <div
                 style={{
-                  color: '#e4eaf2',
-                  fontSize: '25px',
+                  color: teams[homeTeam].color,
+                  fontSize: '35px',
                   fontWeight: '800',
-                  lineHeight: '1.2'
-                }}
-              >
-                {prediction.projectedTotal.toFixed(1)}
-              </div>
-
-              <div
-                style={{
-                  color: '#8392a5',
-                  fontSize: '10px',
                   marginTop: '5px'
                 }}
               >
-                Combined points
+                {homePoints.toFixed(1)}
               </div>
             </div>
           </div>
 
           <div
             style={{
-              marginTop: '12px',
-              color: '#8392a5',
-              fontSize: '11px',
-              lineHeight: '1.7'
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              gap: '12px',
+              paddingTop: '15px'
             }}
           >
-            {neutralSite
-              ? 'Neutral-site mode: home/away scoring adjustments are disabled.'
-              : 'Location adjustments reflect each team’s home/away scoring performance and are moderated for sample size.'}
+            <span
+              style={{
+                color: '#aebac9',
+                fontSize: '12px'
+              }}
+            >
+              Projected Game Total
+            </span>
+
+            <strong
+              style={{
+                color: '#e4eaf2',
+                fontSize: '22px'
+              }}
+            >
+              {model.projectedTotal.toFixed(1)}
+            </strong>
           </div>
         </>
       ) : (
-        <div
+        <p
           style={{
-            padding: '20px 0',
             color: '#aebac9',
             fontSize: '12px',
             lineHeight: '1.7'
@@ -622,26 +637,22 @@ function PredictionCard({
           {awayTeam === homeTeam
             ? 'Choose two different teams to generate a prediction.'
             : 'Not enough completed games to generate a prediction yet.'}
-        </div>
+        </p>
       )}
 
-      <div
+      <p
         style={{
-          marginTop: '14px',
-          paddingTop: '12px',
-          borderTop: '1px solid #303c4a',
           color: '#77889d',
           fontSize: '10px',
-          lineHeight: '1.7'
+          lineHeight: '1.7',
+          margin: '14px 0 0'
         }}
       >
-        Experimental, unvalidated statistical model.
-        Predictions do not account for injuries, weather,
-        lineup changes, or opponent strength beyond observed
-        scoring performance. Model edge describes projected
-        scoring separation, not win probability.
-      </div>
-    </div>
+        Includes selected QB, offensive and defensive availability,
+        and weather. Experimental model; estimated scores are not
+        guaranteed outcomes.
+      </p>
+    </section>
   )
 }
 
@@ -704,7 +715,12 @@ function TeamPanel({
             </BarChart>
           </ResponsiveContainer>
         ) : (
-          <p style={{ color: '#96a3b4', fontSize: '12px' }}>
+          <p
+            style={{
+              color: '#96a3b4',
+              fontSize: '12px'
+            }}
+          >
             No weekly statistics available.
           </p>
         )}
@@ -750,7 +766,9 @@ function TeamPanel({
                 key={opponent.gameId}
                 title={`Open Week ${opponent.week}: ${opponent.team} vs. ${teamId} defensive breakdown`}
                 aria-label={`Open Week ${opponent.week} ${opponent.team} against ${team.name} defensive breakdown`}
-                onClick={() => onOpponentClick(teamId, opponent.gameId)}
+                onClick={() =>
+                  onOpponentClick(teamId, opponent.gameId)
+                }
                 style={{
                   padding: '7px 10px',
                   background: '#273443',
@@ -785,6 +803,25 @@ function App() {
   const [team1, setTeam1] = useState('KC')
   const [team2, setTeam2] = useState('PHI')
   const [neutralSite, setNeutralSite] = useState(false)
+
+  const [awayQuarterbackOverride, setAwayQuarterbackOverride] = useState(null)
+  const [homeQuarterbackOverride, setHomeQuarterbackOverride] = useState(null)
+
+  const [awayInjurySelections, setAwayInjurySelections] = useState([])
+  const [homeInjurySelections, setHomeInjurySelections] = useState([])
+
+  const [awayOffensiveLineSelections, setAwayOffensiveLineSelections] =
+    useState([])
+  const [homeOffensiveLineSelections, setHomeOffensiveLineSelections] =
+    useState([])
+
+  const [awayDefensiveSelections, setAwayDefensiveSelections] = useState([])
+  const [homeDefensiveSelections, setHomeDefensiveSelections] = useState([])
+
+  const [gameWeather, setGameWeather] = useState(() => ({
+    ...DEFAULT_GAME_WEATHER
+  }))
+
   const [activePage, setActivePage] = useState('comparison')
 
   const [defenseNavigation, setDefenseNavigation] = useState({
@@ -852,7 +889,14 @@ function App() {
           <select
             id="team1"
             value={team1}
-            onChange={event => setTeam1(event.target.value)}
+            onChange={event => {
+              setTeam1(event.target.value)
+              setAwayQuarterbackOverride(null)
+              setAwayInjurySelections([])
+              setAwayOffensiveLineSelections([])
+              setAwayDefensiveSelections([])
+              setGameWeather({ ...DEFAULT_GAME_WEATHER })
+            }}
           >
             {Object.entries(teams).map(([id, team]) => (
               <option key={id} value={id}>
@@ -867,7 +911,14 @@ function App() {
           <select
             id="team2"
             value={team2}
-            onChange={event => setTeam2(event.target.value)}
+            onChange={event => {
+              setTeam2(event.target.value)
+              setHomeQuarterbackOverride(null)
+              setHomeInjurySelections([])
+              setHomeOffensiveLineSelections([])
+              setHomeDefensiveSelections([])
+              setGameWeather({ ...DEFAULT_GAME_WEATHER })
+            }}
           >
             {Object.entries(teams).map(([id, team]) => (
               <option key={id} value={id}>
@@ -978,6 +1029,56 @@ function App() {
                 homeTeam={team2}
                 neutralSite={neutralSite}
                 onNeutralSiteChange={setNeutralSite}
+                awayQuarterbackOverride={awayQuarterbackOverride}
+                homeQuarterbackOverride={homeQuarterbackOverride}
+                awayInjurySelections={awayInjurySelections}
+                homeInjurySelections={homeInjurySelections}
+                awayOffensiveLineSelections={awayOffensiveLineSelections}
+                homeOffensiveLineSelections={homeOffensiveLineSelections}
+                awayDefensiveSelections={awayDefensiveSelections}
+                homeDefensiveSelections={homeDefensiveSelections}
+                gameWeather={gameWeather}
+              />
+
+              <QuarterbackSelections
+                awayTeam={team1}
+                homeTeam={team2}
+                awayQuarterbackOverride={awayQuarterbackOverride}
+                homeQuarterbackOverride={homeQuarterbackOverride}
+                onAwayQuarterbackChange={setAwayQuarterbackOverride}
+                onHomeQuarterbackChange={setHomeQuarterbackOverride}
+              />
+
+              <OffensiveInjurySelections
+                awayTeam={team1}
+                homeTeam={team2}
+                awaySelections={awayInjurySelections}
+                homeSelections={homeInjurySelections}
+                onAwayChange={setAwayInjurySelections}
+                onHomeChange={setHomeInjurySelections}
+              />
+
+              <OffensiveLineSelections
+                awayTeam={team1}
+                homeTeam={team2}
+                awaySelections={awayOffensiveLineSelections}
+                homeSelections={homeOffensiveLineSelections}
+                onAwayChange={setAwayOffensiveLineSelections}
+                onHomeChange={setHomeOffensiveLineSelections}
+              />
+
+              <DefensiveInjurySelections
+                awayTeam={team1}
+                homeTeam={team2}
+                awaySelections={awayDefensiveSelections}
+                homeSelections={homeDefensiveSelections}
+                onAwayChange={setAwayDefensiveSelections}
+                onHomeChange={setHomeDefensiveSelections}
+              />
+
+              <WeatherSelections
+                conditions={gameWeather}
+                onChange={setGameWeather}
               />
 
               {yardageCategories.map(category => (
