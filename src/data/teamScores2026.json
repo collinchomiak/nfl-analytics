@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-02T07:46:43.511Z",
+  "updatedAt": "2026-12-04T18:52:48.227Z",
   "games": [
     {
       "gameId": "2026_01_ARI_LAC",
@@ -1789,6 +1789,16 @@
       "homeTeam": "ARI",
       "awayScore": 27,
       "homeScore": 17,
+      "location": "Home",
+      "neutralSite": false
+    },
+    {
+      "gameId": "2026_13_KC_LA",
+      "week": 13,
+      "awayTeam": "KC",
+      "homeTeam": "LA",
+      "awayScore": 17,
+      "homeScore": 10,
       "location": "Home",
       "neutralSite": false
     }
