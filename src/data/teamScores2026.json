@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-07T23:42:58.449Z",
+  "updatedAt": "2026-12-08T21:51:23.933Z",
   "games": [
     {
       "gameId": "2026_01_ARI_LAC",
@@ -1819,6 +1819,16 @@
       "homeTeam": "CLE",
       "awayScore": 10,
       "homeScore": 27,
+      "location": "Home",
+      "neutralSite": false
+    },
+    {
+      "gameId": "2026_13_DAL_SEA",
+      "week": 13,
+      "awayTeam": "DAL",
+      "homeTeam": "SEA",
+      "awayScore": 10,
+      "homeScore": 36,
       "location": "Home",
       "neutralSite": false
     },
