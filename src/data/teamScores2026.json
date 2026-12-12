@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-08T21:51:23.933Z",
+  "updatedAt": "2026-12-12T03:08:51.826Z",
   "games": [
     {
       "gameId": "2026_01_ARI_LAC",
@@ -1929,6 +1929,16 @@
       "homeTeam": "TEN",
       "awayScore": 20,
       "homeScore": 27,
+      "location": "Home",
+      "neutralSite": false
+    },
+    {
+      "gameId": "2026_14_MIN_NE",
+      "week": 14,
+      "awayTeam": "MIN",
+      "homeTeam": "NE",
+      "awayScore": 10,
+      "homeScore": 9,
       "location": "Home",
       "neutralSite": false
     }
