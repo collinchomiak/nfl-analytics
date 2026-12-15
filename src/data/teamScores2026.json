@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-14T01:40:54.852Z",
+  "updatedAt": "2026-12-15T07:29:25.805Z",
   "games": [
     {
       "gameId": "2026_01_ARI_LAC",
@@ -1943,6 +1943,16 @@
       "neutralSite": false
     },
     {
+      "gameId": "2026_14_BUF_GB",
+      "week": 14,
+      "awayTeam": "BUF",
+      "homeTeam": "GB",
+      "awayScore": 40,
+      "homeScore": 37,
+      "location": "Home",
+      "neutralSite": false
+    },
+    {
       "gameId": "2026_14_CHI_MIA",
       "week": 14,
       "awayTeam": "CHI",
@@ -2039,6 +2049,16 @@
       "homeTeam": "SEA",
       "awayScore": 10,
       "homeScore": 38,
+      "location": "Home",
+      "neutralSite": false
+    },
+    {
+      "gameId": "2026_14_PIT_JAX",
+      "week": 14,
+      "awayTeam": "PIT",
+      "homeTeam": "JAX",
+      "awayScore": 9,
+      "homeScore": 27,
       "location": "Home",
       "neutralSite": false
     },
