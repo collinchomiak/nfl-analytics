@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-15T07:29:25.805Z",
+  "updatedAt": "2026-12-18T16:08:14.314Z",
   "games": [
     {
       "gameId": "2026_01_ARI_LAC",
@@ -2079,6 +2079,16 @@
       "homeTeam": "DET",
       "awayScore": 24,
       "homeScore": 31,
+      "location": "Home",
+      "neutralSite": false
+    },
+    {
+      "gameId": "2026_15_SF_LAC",
+      "week": 15,
+      "awayTeam": "SF",
+      "homeTeam": "LAC",
+      "awayScore": 31,
+      "homeScore": 21,
       "location": "Home",
       "neutralSite": false
     }
