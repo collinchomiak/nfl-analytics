@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-27T16:52:15.665Z",
+  "updatedAt": "2026-12-28T20:42:17.542Z",
   "games": [
     {
       "gameId": "2026_01_ARI_LAC",
@@ -2243,6 +2243,16 @@
       "neutralSite": false
     },
     {
+      "gameId": "2026_16_ARI_NO",
+      "week": 16,
+      "awayTeam": "ARI",
+      "homeTeam": "NO",
+      "awayScore": 16,
+      "homeScore": 41,
+      "location": "Home",
+      "neutralSite": false
+    },
+    {
       "gameId": "2026_16_BUF_DEN",
       "week": 16,
       "awayTeam": "BUF",
@@ -2253,11 +2263,31 @@
       "neutralSite": false
     },
     {
+      "gameId": "2026_16_CAR_PIT",
+      "week": 16,
+      "awayTeam": "CAR",
+      "homeTeam": "PIT",
+      "awayScore": 16,
+      "homeScore": 6,
+      "location": "Home",
+      "neutralSite": false
+    },
+    {
       "gameId": "2026_16_CIN_IND",
       "week": 16,
       "awayTeam": "CIN",
       "homeTeam": "IND",
       "awayScore": 41,
+      "homeScore": 23,
+      "location": "Home",
+      "neutralSite": false
+    },
+    {
+      "gameId": "2026_16_CLE_BAL",
+      "week": 16,
+      "awayTeam": "CLE",
+      "homeTeam": "BAL",
+      "awayScore": 20,
       "homeScore": 23,
       "location": "Home",
       "neutralSite": false
@@ -2283,12 +2313,72 @@
       "neutralSite": false
     },
     {
+      "gameId": "2026_16_JAX_DAL",
+      "week": 16,
+      "awayTeam": "JAX",
+      "homeTeam": "DAL",
+      "awayScore": 30,
+      "homeScore": 24,
+      "location": "Home",
+      "neutralSite": false
+    },
+    {
       "gameId": "2026_16_LA_SEA",
       "week": 16,
       "awayTeam": "LA",
       "homeTeam": "SEA",
       "awayScore": 13,
       "homeScore": 20,
+      "location": "Home",
+      "neutralSite": false
+    },
+    {
+      "gameId": "2026_16_LAC_MIA",
+      "week": 16,
+      "awayTeam": "LAC",
+      "homeTeam": "MIA",
+      "awayScore": 22,
+      "homeScore": 20,
+      "location": "Home",
+      "neutralSite": false
+    },
+    {
+      "gameId": "2026_16_NE_NYJ",
+      "week": 16,
+      "awayTeam": "NE",
+      "homeTeam": "NYJ",
+      "awayScore": 0,
+      "homeScore": 34,
+      "location": "Home",
+      "neutralSite": false
+    },
+    {
+      "gameId": "2026_16_SF_KC",
+      "week": 16,
+      "awayTeam": "SF",
+      "homeTeam": "KC",
+      "awayScore": 9,
+      "homeScore": 20,
+      "location": "Home",
+      "neutralSite": false
+    },
+    {
+      "gameId": "2026_16_TB_ATL",
+      "week": 16,
+      "awayTeam": "TB",
+      "homeTeam": "ATL",
+      "awayScore": 26,
+      "homeScore": 9,
+      "location": "Home",
+      "neutralSite": false
+    },
+    {
+      "gameId": "2026_16_TEN_LV",
+      "week": 16,
+      "awayTeam": "TEN",
+      "homeTeam": "LV",
+      "awayScore": 10,
+      "homeScore": 16,
       "location": "Home",
       "neutralSite": false
     },
