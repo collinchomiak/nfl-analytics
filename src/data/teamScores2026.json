@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-28T20:42:17.542Z",
+  "updatedAt": "2026-12-29T17:49:54.507Z",
   "games": [
     {
       "gameId": "2026_01_ARI_LAC",
@@ -2349,6 +2349,16 @@
       "homeTeam": "NYJ",
       "awayScore": 0,
       "homeScore": 34,
+      "location": "Home",
+      "neutralSite": false
+    },
+    {
+      "gameId": "2026_16_NYG_DET",
+      "week": 16,
+      "awayTeam": "NYG",
+      "homeTeam": "DET",
+      "awayScore": 10,
+      "homeScore": 17,
       "location": "Home",
       "neutralSite": false
     },
