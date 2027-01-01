@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-29T17:49:54.507Z",
+  "updatedAt": "2027-01-01T18:01:35.618Z",
   "games": [
     {
       "gameId": "2026_01_ARI_LAC",
@@ -2399,6 +2399,16 @@
       "homeTeam": "MIN",
       "awayScore": 17,
       "homeScore": 10,
+      "location": "Home",
+      "neutralSite": false
+    },
+    {
+      "gameId": "2026_17_BAL_CIN",
+      "week": 17,
+      "awayTeam": "BAL",
+      "homeTeam": "CIN",
+      "awayScore": 30,
+      "homeScore": 37,
       "location": "Home",
       "neutralSite": false
     }
